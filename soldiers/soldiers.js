@@ -1,5 +1,5 @@
-export function createSoldiers(numbers = 40, owner) {
-  const soldierList = [];
+export function createSoldiers(owner) {
+  let soldierList = [];
   const soldiers = {
     1: 1,
     2: 8,
@@ -14,17 +14,10 @@ export function createSoldiers(numbers = 40, owner) {
     bomb: 6,
     flag: 1,
   };
-  if (numbers == 10) {
-    for (let i = 1; i < numbers; i++) {
-      soldierList.push({ rank: i, owner: owner, position: null });
-    }
-    soldierList.push({ rank: 'bomb', owner: owner, position: null });
-  } else {
-    for (let key in soldiers) {
-      for (let i = 0; i < soldiers[key]; i++) {
-        let soldier = { rank: key, owner: owner, position: null };
-        soldierList.push(soldier);
-      }
+  for (let key in soldiers) {
+    for (let i = 0; i < soldiers[key]; i++) {
+      let soldier = { rank: key, owner: owner, position: null };
+      soldierList.push(soldier);
     }
   }
   return soldierList;
