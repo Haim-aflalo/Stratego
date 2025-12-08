@@ -1,25 +1,22 @@
-import { createBoard } from './board.js';
 import { createSoldiers } from '../soldiers/soldiers.js';
 
-export function assignSoldiers() {
-  let board = createBoard();
-  let computerSoldiers = createSoldiers('computer');
-  let playerSoldiers = createSoldiers('player');
-
-  for (let i = 0; i < board.length; i++) {
-    if (playerSoldiers.length === 0 && computerSoldiers.length === 0) break;
+export function assignSoldiers(board) {
+  let computerSoldiersLst = createSoldiers('computer');
+  let playerSoldiersLst = createSoldiers('player');
+  for (let i = 0; i < 4; i++) {
     for (let j = 0; j < board.length; j++) {
-      if (playerSoldiers.length === 0 && computerSoldiers.length === 0) break;
-      var playerIndex = Math.floor(Math.random() * playerSoldiers.length);
-      var computerIndex = Math.floor(Math.random() * computerSoldiers.length);
-      if (board[i][j] === '_' && board[i + 6][j]) {
-        playerSoldiers[playerIndex]['position'] = [i, j];
-        computerSoldiers[computerIndex]['position'] = [i + 6, j];
-        board[i][j] = playerSoldiers[playerIndex];
-        board[i + 6][j] = computerSoldiers[computerIndex];
-        computerSoldiers.splice(computerIndex, 1);
-        playerSoldiers.splice(playerIndex, 1);
-      }
+      const computerSoldier = computerSoldiersLst.splice(
+        Math.floor(Math.random() * computerSoldiersLst.length),
+        1
+      )[0];
+      const playerSoldier = playerSoldiersLst.splice(
+        Math.floor(Math.random() * playerSoldiersLst.length),
+        1
+      )[0];
+      board[i + 6][j] = computerSoldier;
+      board[i][j] = playerSoldier;
+      computerSoldier['postion'] = [i + 6, j];
+      playerSoldier['position'] = [i + j];
     }
   }
 
