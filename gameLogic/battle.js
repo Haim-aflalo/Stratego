@@ -10,12 +10,14 @@ export function battle(playerSoldier, computerSoldier) {
     case 'same level':
       gameBoard[playerPositionI][playerPositionJ] = '_';
       gameBoard[computerPositionI][computerPositionJ] = '_';
+      playerSoldier.position = null;
+      computerSoldier.position = null;
     case 'playerSoldier':
       gameBoard[computerPositionI][computerPositionJ] = '_';
+      computerSoldier.position = null;
     case 'computerSoldier':
       gameBoard[playerPositionI][playerPositionJ] = '_';
-    case 'same team':
-      return;
+      playerSoldier.position = null;
   }
   return;
 }
