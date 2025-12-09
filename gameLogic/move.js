@@ -1,38 +1,63 @@
-import { validateMove } from "../validation/vMove.js";
-import input from 'analiza-sync';
+import { validateMove } from '../validation/vMove.js';
+// import input from 'analiza-sync';
 
-export function move(soldier){
+export function computerMove(soldier, gameBoard) {
+  let optionalMove = validateMove(soldier, gameBoard);
+  const index = Math.floor(Math.random() * optionalMove.length);
+  const choice = optionalMove[index];
+  console.log(optionalMove);
 
-    let optionalMove = validateMove(soldier["position"]);
+  console.log(choice);
+
+  switch (choice) {
+    case 'up':
+      soldier.position[0]--;
+      break;
+    case 'down':
+      soldier.position[0]++;
+      break;
+    case 'right':
+      soldier.position[1]--;
+      break;
+    case 'left':
+      soldier.position[1]++;
+      break;
+  }
+
+  return;
+}
+
+export function playerMove(soldier, gameBoard) {
+  let optionalMove = validateMove(soldier, gameBoard);
+  if (optionalMove.length === 0) {
+    console.log('No valid moves for soldier.');
+    return soldier; // ne bouge pas
+  }
+  console.log(`you can move: ${optionalMove}`);
+  let userMove = input('please write where do you want to go: ');
+  while (!optionalMove.includes(userMove)) {
+    console.log("you can't move there, please write good opsion");
     console.log(`you can move: ${optionalMove}`);
-    let userMove = input("please write where do you want to go: ");
-    
-    while(!(optionalMove.includes(userMove))){
+    userMove = input('please write where do you want to go: ');
+  }
+  const index = Math.floor(Math.random() * optionalMove.length);
+  const choice = optionalMove[index];
+  console.log(choice);
+  switch (choice) {
+    case 'up':
+      soldier.position[0]--;
+      gameBoard;
+      break;
+    case 'down':
+      soldier.position[0]++;
+      break;
+    case 'right':
+      soldier.position[1]++;
+      break;
+    case 'left':
+      soldier.position[1]--;
+      break;
+  }
 
-        console.log("you can't move there, please write good opsion");
-        console.log(`you can move: ${optionalMove}`);
-        userMove = input("please write where do you want to go: ");
-    };
-
-    switch (userMove){
-        case "up":
-            soldier["position"][0] --;
-            break;
-        case "down":
-            soldier["position"][0] ++;
-            break;
-        case "rigth":
-            soldier["position"][1] ++;
-            break;
-        case "left":
-            soldier["position"][1] --;
-            break;
-    };
-
-    return soldier
-};
-
-let a = { rank: '1', owner: 'player', position: [0,0] }
-console.log(a);
-move(a)
-console.log(a);
+  return soldier;
+}
